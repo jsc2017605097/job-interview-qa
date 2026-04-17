@@ -2,7 +2,7 @@
  * Gọi API kiểu OpenAI Chat Completions (OpenAI, NVIDIA NIM / integrate, v.v.).
  * NVIDIA: đặt OPENAI_BASE_URL=https://integrate.api.nvidia.com/v1 và khóa trong OPENAI_API_KEY hoặc NVIDIA_API_KEY.
  */
-export async function generateLesson({
+export async function generateInterviewContent({
   apiKey,
   baseUrl,
   model,

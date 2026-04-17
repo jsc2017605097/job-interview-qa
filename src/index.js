@@ -1,7 +1,7 @@
 import 'dotenv/config';
 import cron from 'node-cron';
 import { STACKS } from './constants.js';
-import { generateLesson } from './openai.js';
+import { generateInterviewContent } from './openai.js';
 import { buildUserMessage, getSystemPrompt } from './prompt.js';
 import { loadState, saveState } from './state.js';
 import { sendLongMessage } from './telegram.js';
@@ -34,7 +34,7 @@ function pickStack(runIndex) {
   return STACKS[runIndex % STACKS.length];
 }
 
-function extractTitleFromLesson(text) {
+function extractTitleFromContent(text) {
   const lines = text.split(/\r?\n/);
   for (const line of lines) {
     const t = line.trim();
@@ -59,10 +59,10 @@ async function runJob() {
   const stack = pickStack(state.runIndex);
 
   console.log(
-    `[${new Date().toISOString()}] Sinh bài: stack=${stack} (chủ đề do AI chọn), runIndex=${state.runIndex}`,
+    `[${new Date().toISOString()}] Sinh bộ interview: stack=${stack} (chủ đề do AI chọn), runIndex=${state.runIndex}`,
   );
 
-  const text = await generateLesson({
+  const text = await generateInterviewContent({
     apiKey,
     baseUrl,
     model,
@@ -83,7 +83,7 @@ async function runJob() {
     text,
   });
 
-  const title = extractTitleFromLesson(text);
+  const title = extractTitleFromContent(text);
   if (title) {
     state.recentTitles = [...state.recentTitles, title].slice(-8);
   }

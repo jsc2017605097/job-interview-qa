@@ -1,8 +1,9 @@
 {
-  "name": "backend-learn-telegram",
+  "name": "job-interview-stack-qa",
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "description": "Telegram bot sinh bộ câu hỏi phỏng vấn theo stack, kèm câu trả lời và gợi ý học thêm.",
   "engines": {
     "node": ">=18"
   },
